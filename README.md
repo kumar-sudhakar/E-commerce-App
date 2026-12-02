@@ -2,7 +2,7 @@
 
 > **A sleek, high-performance shopping application built for speed, elegance, and responsive user experiences across all devices.** 🚀
 
------
+------
 
 ## 🌟 **Key Highlights & Features**
 
