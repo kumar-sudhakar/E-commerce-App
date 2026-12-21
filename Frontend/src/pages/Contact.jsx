@@ -1,7 +1,7 @@
 import React from 'react'
 import Title from '../components/Title'
 import { assets } from '../assets/assets'
-import NewsletterBox from '../components/NewsletterBox'
+import NewsletterBox from '../components/NewsLetterBox'
 
 const Contact = () => {
   return (
@@ -23,7 +23,7 @@ const Contact = () => {
         </div>
       </div>
 
-      <NewsletterBox />
+      <NewsLetterBox />
 
     </div>
   )

@@ -12,7 +12,7 @@ const home = () => {
       <LatestCollection />
       <BestSeller />
       <OurPolicy />
-      <NewsletterBox/>
+      <NewsLetterBox/>
       </>
 
   )
