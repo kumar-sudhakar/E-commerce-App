@@ -3,13 +3,18 @@ import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
+// Import your existing frontend products
+import { products as localProducts } from "../assets/assets";
+
 export const ShopContext = createContext();
 
 const ShopContextProvider = (props) => {
     const currency = "₹";
     const delivery_fee = 10;
 
-    const [products, setProducts] = useState([]);
+    // Combined product list
+    const [products, setProducts] = useState(localProducts);
+
     const [search, setSearch] = useState("");
     const [showSearch, setShowSearch] = useState(false);
     const [cartItems, setCartItems] = useState({});
@@ -20,26 +25,51 @@ const ShopContextProvider = (props) => {
         import.meta.env.VITE_BACKEND_URL || "http://localhost:4000"
     ).replace(/\/$/, "");
 
-    // Fetch products from MongoDB
+    // Fetch products added through Admin Panel
     const getProductData = async () => {
         try {
             const response = await fetch(
                 `${backendUrl}/api/product/list`
             );
 
+            if (!response.ok) {
+                throw new Error("Failed to fetch products");
+            }
+
             const data = await response.json();
 
             if (data.success) {
-                setProducts(data.products);
+                const adminProducts = data.products || [];
+
+                // Combine frontend products and admin products
+                // Avoid duplicates if IDs match
+                const combinedProducts = [
+                    ...localProducts,
+                    ...adminProducts.filter(
+                        (adminProduct) =>
+                            !localProducts.some(
+                                (localProduct) =>
+                                    localProduct._id === adminProduct._id
+                            )
+                    ),
+                ];
+
+                setProducts(combinedProducts);
             } else {
-                toast.error(data.message || "Unable to load products");
+                toast.error(
+                    data.message || "Unable to load admin products"
+                );
             }
         } catch (error) {
             console.error("Product fetching error:", error);
             toast.error("Unable to connect to the server");
+            
+            // Keep old frontend products available
+            setProducts(localProducts);
         }
     };
 
+    // Fetch products when website loads
     useEffect(() => {
         getProductData();
     }, []);
@@ -51,7 +81,7 @@ const ShopContextProvider = (props) => {
             return;
         }
 
-        let cartData = structuredClone(cartItems);
+        const cartData = structuredClone(cartItems);
 
         if (cartData[itemId]) {
             if (cartData[itemId][size]) {
@@ -84,7 +114,7 @@ const ShopContextProvider = (props) => {
 
     // Update cart quantity
     const updateQuantity = async (itemId, size, quantity) => {
-        let cartData = structuredClone(cartItems);
+        const cartData = structuredClone(cartItems);
 
         if (cartData[itemId]?.[size] !== undefined) {
             if (quantity <= 0) {
@@ -146,6 +176,7 @@ const ShopContextProvider = (props) => {
         clearCart,
         backendUrl,
         navigate,
+        getProductData,
     };
 
     return (
