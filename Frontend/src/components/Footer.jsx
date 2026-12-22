@@ -9,7 +9,7 @@ const Footer = () => {
         <div>
           <img src={assets.logo} className='mb-5 w-32' alt="" />
           <p className='w-full md:w-2/3 text-gray-600'>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+           At Forever, we believe fashion is more than just clothing — it's a way to express your personality and confidence. Our goal is to make shopping simple, enjoyable, and accessible by offering a carefully curated collection of stylish, high-quality products at affordable prices.
           </p>
         </div>
 

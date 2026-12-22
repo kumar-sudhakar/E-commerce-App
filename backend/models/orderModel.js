@@ -27,6 +27,14 @@ const orderSchema = new mongoose.Schema(
         status: {
             type: String,
             required: true,
+            enum: [
+                "Payment Pending",
+                "Order Placed",
+                "Packing",
+                "Shipped",
+                "Out for delivery",
+                "Delivered",
+            ],
             default: "Order Placed",
         },
 

@@ -8,9 +8,19 @@ import crypto from "crypto";
 const currency = "usd";
 const deliveryCharges = 10;
 
+const ALLOWED_STATUSES = [
+    "Payment Pending",
+    "Order Placed",
+    "Packing",
+    "Shipped",
+    "Out for delivery",
+    "Delivered",
+];
+
 const stripe = process.env.STRIPE_SECRET_KEY
     ? new Stripe(process.env.STRIPE_SECRET_KEY)
     : null;
+
 
 // COD ORDER
 export const placeOrder = async (req, res) => {
@@ -18,7 +28,12 @@ export const placeOrder = async (req, res) => {
         const { items, amount, address } = req.body;
         const userId = req.userId;
 
-        if (!items?.length || !address || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+        if (
+            !items?.length ||
+            !address ||
+            !Number.isFinite(Number(amount)) ||
+            Number(amount) <= 0
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid order information",
@@ -57,6 +72,7 @@ export const placeOrder = async (req, res) => {
     }
 };
 
+
 // STRIPE ORDER
 export const placeOrderStripe = async (req, res) => {
     try {
@@ -71,7 +87,12 @@ export const placeOrderStripe = async (req, res) => {
         const userId = req.userId;
         const origin = req.headers.origin;
 
-        if (!items?.length || !address || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+        if (
+            !items?.length ||
+            !address ||
+            !Number.isFinite(Number(amount)) ||
+            Number(amount) <= 0
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid order information",
@@ -135,6 +156,7 @@ export const placeOrderStripe = async (req, res) => {
     }
 };
 
+
 // VERIFY STRIPE PAYMENT
 export const verifyStripe = async (req, res) => {
     try {
@@ -187,20 +209,29 @@ export const verifyStripe = async (req, res) => {
     }
 };
 
+
 // CREATE RAZORPAY ORDER
 export const placeOrderRazorpay = async (req, res) => {
     try {
         const { items, amount, address } = req.body;
         const userId = req.userId;
 
-        if (!items?.length || !address || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+        if (
+            !items?.length ||
+            !address ||
+            !Number.isFinite(Number(amount)) ||
+            Number(amount) <= 0
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid order information",
             });
         }
 
-        if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+        if (
+            !process.env.RAZORPAY_KEY_ID ||
+            !process.env.RAZORPAY_KEY_SECRET
+        ) {
             return res.status(500).json({
                 success: false,
                 message: "Razorpay keys are missing in backend environment",
@@ -248,6 +279,7 @@ export const placeOrderRazorpay = async (req, res) => {
     }
 };
 
+
 // VERIFY RAZORPAY PAYMENT
 export const verifyRazorpay = async (req, res) => {
     try {
@@ -259,7 +291,11 @@ export const verifyRazorpay = async (req, res) => {
 
         const userId = req.userId;
 
-        if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+        if (
+            !razorpay_order_id ||
+            !razorpay_payment_id ||
+            !razorpay_signature
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Missing payment verification details",
@@ -330,10 +366,13 @@ export const verifyRazorpay = async (req, res) => {
     }
 };
 
+
 // ALL ORDERS FOR ADMIN
 export const allOrders = async (req, res) => {
     try {
-        const orders = await orderModel.find({}).sort({ date: -1 });
+        const orders = await orderModel
+            .find({})
+            .sort({ date: -1 });
 
         return res.json({
             success: true,
@@ -349,6 +388,7 @@ export const allOrders = async (req, res) => {
         });
     }
 };
+
 
 // USER ORDERS
 export const userOrders = async (req, res) => {
@@ -374,6 +414,7 @@ export const userOrders = async (req, res) => {
     }
 };
 
+
 // UPDATE ORDER STATUS
 export const updateStatus = async (req, res) => {
     try {
@@ -386,10 +427,24 @@ export const updateStatus = async (req, res) => {
             });
         }
 
+        if (!ALLOWED_STATUSES.includes(status)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid order status",
+            });
+        }
+
         const updatedOrder = await orderModel.findByIdAndUpdate(
             orderId,
-            { status },
-            { new: true }
+            {
+                $set: {
+                    status,
+                },
+            },
+            {
+                new: true,
+                runValidators: true,
+            }
         );
 
         if (!updatedOrder) {
@@ -399,9 +454,9 @@ export const updateStatus = async (req, res) => {
             });
         }
 
-        return res.json({
+        return res.status(200).json({
             success: true,
-            message: "Status updated",
+            message: "Order status updated successfully",
             order: updatedOrder,
         });
 

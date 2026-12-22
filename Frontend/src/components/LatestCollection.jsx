@@ -5,24 +5,39 @@ import Title from "./Title";
 import ProductItem from "./ProductItem";
 
 const LatestCollection = () => {
-  const { products } = useContext(ShopContext);
+  const { products, search } = useContext(ShopContext);
 
-  // Show the latest 10 products
   const latestProducts = useMemo(() => {
     if (!products || products.length === 0) {
       return [];
     }
 
-    return [...products]
-      .sort((a, b) => {
-        return new Date(b.date || 0) - new Date(a.date || 0);
+    // Sort products by latest date
+    const sortedProducts = [...products].sort((a, b) => {
+      return new Date(b.date || 0) - new Date(a.date || 0);
+    });
+
+    // Show latest 10 products when search is empty
+    if (!search.trim()) {
+      return sortedProducts.slice(0, 10);
+    }
+
+    // Filter products by search text
+    const searchTerm = search.toLowerCase().trim();
+
+    return sortedProducts
+      .filter((item) => {
+        return (
+          item.name?.toLowerCase().includes(searchTerm) ||
+          item.category?.toLowerCase().includes(searchTerm) ||
+          item.subCategory?.toLowerCase().includes(searchTerm)
+        );
       })
       .slice(0, 10);
-  }, [products]);
+  }, [products, search]);
 
   return (
     <section className="my-10">
-      {/* Heading */}
       <div className="text-center py-8">
         <Title text1={"LATEST"} text2={"COLLECTION"} />
 
@@ -32,7 +47,6 @@ const LatestCollection = () => {
         </p>
       </div>
 
-      {/* Products */}
       {latestProducts.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6">
           {latestProducts.map((item) => (
@@ -47,7 +61,9 @@ const LatestCollection = () => {
         </div>
       ) : (
         <p className="text-center text-gray-500 py-10">
-          No products available right now.
+          {search.trim()
+            ? `No products found for "${search}".`
+            : "No products available right now."}
         </p>
       )}
     </section>

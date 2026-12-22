@@ -13,8 +13,7 @@ const NewsletterBox = () => {
       </p>
 
       <p className="text-gray-400 mt-3">
-        Lorem Ipsum is simply dummy text of the printing and typesetting
-        industry.
+        Stay updated with the latest trends, exclusive offers, and exciting new arrivals. Subscribe to our newsletter and never miss out!
       </p>
 
       <form
