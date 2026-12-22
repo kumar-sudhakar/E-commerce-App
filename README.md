@@ -1,23 +1,37 @@
 # Forever – Full Stack MERN E-Commerce Website 🛍️
 
-A modern, full-stack e-commerce web application built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)**. Forever provides a complete online shopping experience with secure user authentication, product management, shopping cart, order processing, and online payment integration.
+A modern, full-stack e-commerce platform built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)**. Forever provides a complete online shopping experience with secure authentication, product management, shopping cart, order processing, and online payment integration.
 
-The project includes a customer-facing frontend, a backend REST API, and a dedicated admin dashboard for managing products and orders.
+The project consists of three main applications:
+- Customer-facing shopping website.
+- Dedicated admin dashboard.
+- Backend REST API.
+
+## 🌐 Live Demo
+
+| Application | Live Link |
+|---|---|
+| Customer Frontend | [Visit Forever Store](https://forever-frontend-two-iota.vercel.app/) |
+| Admin Dashboard | [Visit Admin Panel](https://forever-admin-nu-seven.vercel.app/add) |
+| Backend API | [Backend Deployment](https://forever-backend-peach-eta.vercel.app/) |
+
+**GitHub Repository:** [E-commerce-App](https://github.com/kumar-sudhakar/E-commerce-App)
 
 ## 🚀 Features
 
-### 👤 User Features
+### 👤 Customer Features
 - User registration and login.
 - Secure authentication using JWT.
 - Password encryption using bcrypt.
 - Browse and explore products.
 - Search and filter products.
-- View product details and available sizes.
+- View detailed product information and available sizes.
 - Add products to the shopping cart.
-- Update product quantities.
+- Update product quantities and remove cart items.
+- Buy Now functionality.
 - Secure checkout process.
-- Place Cash on Delivery (COD) orders.
-- Online payment integration using Razorpay and Stripe.
+- Cash on Delivery (COD).
+- Online payments using Razorpay.
 - View order history and order status.
 
 ### 🛠️ Admin Dashboard
@@ -26,7 +40,7 @@ The project includes a customer-facing frontend, a backend REST API, and a dedic
 - Update existing products.
 - Delete products.
 - Upload product images using Cloudinary.
-- View all customer orders.
+- View customer orders.
 - Manage and update order statuses.
 - Monitor order and payment details.
 
@@ -35,7 +49,7 @@ The project includes a customer-facing frontend, a backend REST API, and a dedic
 - Password hashing using bcrypt.
 - Protected customer and admin routes.
 - Environment variables for sensitive credentials.
-- Server-side payment signature verification for Razorpay.
+- Server-side Razorpay payment signature verification.
 
 ## 🧑‍💻 Tech Stack
 
@@ -47,25 +61,26 @@ The project includes a customer-facing frontend, a backend REST API, and a dedic
 | Authentication | JWT, bcrypt |
 | API Requests | Axios, REST API |
 | Image Storage | Cloudinary |
-| Payments | Razorpay, Stripe |
+| Payment Gateway | Razorpay |
 | Notifications | React Toastify |
 | Development Tools | Vite, Git, GitHub |
+| Deployment | Vercel |
 
 ## 📁 Project Structure
 
 ```text
 E-commerce-App/
 │
-├── Frontend/          # Customer-facing React application
+├── frontend/              # Customer-facing React application
 │   ├── src/
 │   ├── public/
 │   └── package.json
 │
-├── admin/             # Admin dashboard
+├── admin/                 # Admin dashboard
 │   ├── src/
 │   └── package.json
 │
-├── backend/           # Express.js REST API
+├── backend/               # Express.js REST API
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
@@ -73,6 +88,7 @@ E-commerce-App/
 │   ├── routes/
 │   └── server.js
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -108,8 +124,6 @@ CLOUDINARY_SECRET_KEY=your_cloudinary_secret
 
 RAZORPAY_KEY_ID=your_razorpay_key_id
 RAZORPAY_KEY_SECRET=your_razorpay_key_secret
-
-STRIPE_SECRET_KEY=your_stripe_secret_key
 ```
 
 ### 3. Start the Backend
@@ -118,16 +132,16 @@ STRIPE_SECRET_KEY=your_stripe_secret_key
 npm run server
 ```
 
-### 4. Install and Start Frontend
+### 4. Install and Start the Frontend
 
-Open a new terminal:
+Open another terminal:
 
 ```bash
-cd Frontend
+cd frontend
 npm install
 ```
 
-Create a `.env` file inside Frontend:
+Create a `.env` file inside the frontend folder:
 
 ```env
 VITE_BACKEND_URL=http://localhost:4000
@@ -139,7 +153,7 @@ Start the frontend:
 npm run dev
 ```
 
-### 5. Install and Start Admin Panel
+### 5. Install and Start the Admin Panel
 
 Open another terminal:
 
@@ -148,7 +162,7 @@ cd admin
 npm install
 ```
 
-Create a `.env` file inside admin:
+Create a `.env` file inside the admin folder:
 
 ```env
 VITE_BACKEND_URL=http://localhost:4000
@@ -162,17 +176,26 @@ npm run dev
 
 ## 💳 Payment Integration
 
-Forever supports multiple payment methods:
+Forever supports the following payment methods:
 
 - **Cash on Delivery (COD):** Customers can place orders and pay upon delivery.
-- **Razorpay:** Online payments with server-side payment signature verification.
-- **Stripe:** Online payment integration through Stripe Checkout.
+- **Razorpay:** Online payment integration with server-side payment signature verification.
 
-Payment gateways require valid API credentials configured in the backend environment variables. Use test mode credentials while developing.
+Payment gateways require valid API credentials configured in the backend environment variables. Use test mode credentials during development.
 
-## 🔑 Environment Variables
+## ☁️ Deployment
 
-Never upload your `.env` files or expose API secrets on GitHub.
+The project applications are deployed on **Vercel**:
+
+- Frontend: Vercel
+- Admin Dashboard: Vercel
+- Backend API: Vercel
+
+Configure the required environment variables in the respective Vercel project settings before deployment. Ensure the backend allows requests from the deployed frontend and admin domains through CORS.
+
+## 🔑 Environment Variables and Security
+
+Never upload `.env` files or expose API secrets on GitHub.
 
 Add the following to `.gitignore`:
 
@@ -180,14 +203,15 @@ Add the following to `.gitignore`:
 node_modules/
 .env
 .env.*
+!.env.example
 dist/
 ```
 
-Keep `.env.example` files with placeholder values if you want to document the required configuration.
+Use `.env.example` files with placeholder values to document the required configuration without exposing actual credentials.
 
 ## 📸 Screenshots
 
-Add screenshots of your project here:
+Screenshots of the following application sections can be added here:
 
 - Home Page
 - Product Listing Page
@@ -202,15 +226,16 @@ Add screenshots of your project here:
 
 Through this project, I gained practical experience in:
 
-- Building a complete MERN stack application.
+- Building a full-stack MERN application.
 - Developing RESTful APIs using Express.js.
-- Connecting React applications with a MongoDB database.
+- Integrating React applications with MongoDB.
 - Implementing JWT authentication and bcrypt password hashing.
 - Managing application state and shopping cart functionality.
 - Integrating third-party payment gateways.
-- Creating protected admin routes and dashboard functionality.
+- Creating protected admin routes and dashboards.
 - Managing product images using Cloudinary.
-- Handling orders and payment verification.
+- Processing orders and verifying online payments.
+- Deploying frontend, backend, and admin applications using Vercel.
 
 ## 👨‍💻 Developer
 
