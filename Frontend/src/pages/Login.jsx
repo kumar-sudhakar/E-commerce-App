@@ -1,4 +1,3 @@
-
 import React, { useContext, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -8,7 +7,7 @@ const Login = () => {
     const [currentState, setCurrentState] = useState("Sign Up");
     const [loading, setLoading] = useState(false);
 
-    const { backendUrl, navigate } = useContext(ShopContext);
+    const { backendUrl, navigate, setToken } = useContext(ShopContext);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -37,7 +36,7 @@ const Login = () => {
 
             if (currentState === "Sign Up") {
                 response = await axios.post(
-                    backendUrl + "/api/user/register",
+                    `${backendUrl}/api/user/register`,
                     {
                         name: formData.name,
                         email: formData.email,
@@ -46,7 +45,7 @@ const Login = () => {
                 );
             } else {
                 response = await axios.post(
-                    backendUrl + "/api/user/login",
+                    `${backendUrl}/api/user/login`,
                     {
                         email: formData.email,
                         password: formData.password,
@@ -55,7 +54,14 @@ const Login = () => {
             }
 
             if (response.data.success) {
+
+                if (!response.data.token) {
+                    toast.error("Authentication token was not received");
+                    return;
+                }
+
                 localStorage.setItem("token", response.data.token);
+                setToken(response.data.token);
 
                 toast.success(
                     currentState === "Sign Up"
@@ -64,16 +70,24 @@ const Login = () => {
                 );
 
                 navigate("/");
+
             } else {
-                toast.error(response.data.message || "Something went wrong");
+                toast.error(
+                    response.data.message || "Something went wrong"
+                );
             }
+
         } catch (error) {
-            console.error("Authentication error:", error.response?.data || error);
+            console.error(
+                "Authentication error:",
+                error.response?.data || error
+            );
 
             toast.error(
                 error.response?.data?.message ||
                 "Unable to connect to the server"
             );
+
         } finally {
             setLoading(false);
         }

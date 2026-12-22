@@ -1,8 +1,9 @@
+
 import express from "express";
 import {
-  adminLogin,
-  loginUser,
-  registerUser,
+    adminLogin,
+    loginUser,
+    registerUser,
 } from "../controllers/userController.js";
 
 const userRouter = express.Router();
